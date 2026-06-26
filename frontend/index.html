@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BurgerKeep | Pure & Simple</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="#" id="open-admin-modal" style="color: #FFC107; font-size: 1rem; font-weight: bold; border: 2px solid #FFC107; padding: 5px 10px; border-radius: 5px; text-decoration: none; text-shadow: 0 0 5px rgba(255,193,7,0.5);" title="Admin Login"><i class="fa-solid fa-lock"></i> ADMIN</a>
+                <div class="logo">BURGERKEEP.</div>
+            </div>
+            
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#menu">Menu</a>
+                <a href="#about">Our Story</a>
+                <a href="checkout.html" class="checkout-link">🛒 Checkout</a> 
+            </div>
+        </nav>
+    </div>
+
+    <section class="container hero"> 
+        <div class="hero-text">
+            <h1>Just.<br>Real.<br><span data-text="Burgers.">Burgers.</span></h1>
+            <p>No distractions. No salads. Just the juiciest, highest quality burgers in town grilled to perfection.</p>
+            <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/burger.png?v=2" alt="Delicious Burger">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title-small">Our Philosophy: Pure & Simple</h2>
+                    <p>
+                        In a world of complicated menus, we stand for <strong>simplicity and quality</strong>. 
+                        BurgerKeep was founded on one belief: focus on doing one thing exceptionally well. 
+                        That one thing is the burger.
+                    </p>
+                    <p>
+                        We source only the finest Angus beef, bake fresh buns daily, and craft our unique sauces in-house. 
+                        <strong>No freezers, no shortcuts, no compromise.</strong> 
+                        This isn't fast food; it's <strong>Real Food</strong>, served fast.
+                    </p>
+                    <a href="#contact" class="btn-small">Find Our Location</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Grilling Burger">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="craft" class="craft">
+        <div class="container">
+            <h2 class="section-title hidden">🍔 Craft Your Burger</h2>
+
+            <div class="craft-container">
+                <div class="builder-options hidden">
+                    <div class="option-group">
+                        <h3>1. Choose Your Bun (Required)</h3>
+                        <label><input type="radio" name="bun" value="Classic Bun" data-price="50" checked> <span>Classic Bun (Rs 50)</span></label>
+                        <label><input type="radio" name="bun" value="Toasted Sesame Bun" data-price="70"> <span>Toasted Sesame Bun (Rs 70)</span></label>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>2. Select Your Patty (Required)</h3>
+                        <label>
+                            <input type="radio" name="patty" value="Chicken Patty" data-price="150" checked> 
+                            <span>Chicken Patty (Rs 150)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="patty" value="Crispy Zinger Patty" data-price="200"> 
+                            <span>Crispy Zinger Patty (Rs 200)</span>
+                        </label>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>3. Add Cheese (Optional)</h3>
+                        <label><input type="checkbox" name="addon" value="Cheddar Cheese" data-price="50"> <span>Cheddar Slice (Rs 50)</span></label>
+                        <label><input type="checkbox" name="addon" value="Pepper Jack Cheese" data-price="70"> <span>Pepper Jack Slice (Rs 70)</span></label>
+                    </div>
+
+                    <div class="option-group">
+                        <h3>4. Fresh Toppings (Optional)</h3>
+                        <label><input type="checkbox" name="addon" value="Fresh Lettuce" data-price="20"> <span>Fresh Lettuce (Rs 20)</span></label>
+                        <label><input type="checkbox" name="addon" value="Tomatoes" data-price="20"> <span>Tomatoes (Rs 20)</span></label>
+                        <label><input type="checkbox" name="addon" value="Jalapeños" data-price="50"> <span>Jalapeños (Rs 50)</span></label>
+                        <label><input type="checkbox" name="addon" value="Black Olives" data-price="50"> <span>Black Olives (Rs 50)</span></label>
+                    </div>
+                </div>
+
+                <div class="summary-area hidden">
+                    <div class="burger-visualization">
+                        <div id="burger-img-wrapper">
+                            <img id="base-burger-img" 
+                                 src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                                 alt="Your Custom Burger">
+                        </div>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h3>Your Order Details:</h3>
+                        <ul id="ingredient-list"></ul>
+                        <div class="total-bar">
+                            <h4>Total Price: <span id="total-price">Rs 200</span></h4>
+                            <button class="btn" id="craft-add-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2 class="section-title" style="animation-delay: 0s;">The Menu: Your Hunger Stop!</h2>
+            
+            <div class="tab-nav hidden" style="animation-delay: 0.2s;">
+                <button class="tab-button active" data-tab="burgers">BURGERS</button>
+                <button class="tab-button" data-tab="deals">DEALS</button>
+                <button class="tab-button" data-tab="sides">SIDES & ADDS</button>
+            </div>
+
+            <div id="burgers" class="tab-content menu-grid active show">
+                <div style="color:white; text-align:center; grid-column:1/-1;">Loading Menu...</div>
+            </div>
+
+            <div id="deals" class="tab-content menu-grid">
+                <div class="burger-card deal-item show" style="--i: 0;">
+                    <div class="card-img"><img src="https://www.thecookierookie.com/wp-content/uploads/2023/10/peanut-butter-burgers-recipe-2.jpg" alt="Deal 01"></div>
+                    <h3 class="item-name">DEAL 01</h3>
+                    <p>1 Zinger with 1 Fries Pouch.</p>
+                    <span class="price">Rs 400</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 101, name: 'Deal 01', price: 400, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 1;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 02"></div>
+                    <h3 class="item-name">DEAL 02</h3>
+                    <p>2 Zinger with 1 Fries Pouch.</p>
+                    <span class="price">Rs 750</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 102, name: 'Deal 02', price: 750, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 2;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 03"></div>
+                    <h3 class="item-name">DEAL 03</h3>
+                    <p>3 Zinger with 2 Fries Pouch.</p>
+                    <span class="price">Rs 1150</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 103, name: 'Deal 03', price: 1150, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 3;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 04"></div>
+                    <h3 class="item-name">DEAL 04</h3>
+                    <p>4 Zinger with 3 Fries Pouch.</p>
+                    <span class="price">Rs 1550</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 104, name: 'Deal 04', price: 1550, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 4;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 05"></div>
+                    <h3 class="item-name">DEAL 05</h3>
+                    <p>1 Chicken Burger with 1 Fries Pouch.</p>
+                    <span class="price">Rs 330</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 105, name: 'Deal 05', price: 330, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 5;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 06"></div>
+                    <h3 class="item-name">DEAL 06</h3>
+                    <p>2 Chicken Burger with 1 Fries Pouch.</p>
+                    <span class="price">Rs 650</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 106, name: 'Deal 06', price: 650, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 6;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 07"></div>
+                    <h3 class="item-name">DEAL 07</h3>
+                    <p>3 Chicken Burger with 2 Fries Pouch.</p>
+                    <span class="price">Rs 950</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 107, name: 'Deal 07', price: 950, qty: 1})">Get Deal</button>
+                </div>
+                <div class="burger-card deal-item show" style="--i: 7;">
+                    <div class="card-img"><img src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Deal 08"></div>
+                    <h3 class="item-name">DEAL 08</h3>
+                    <p>4 Chicken Burger with 3 Fries Pouch.</p>
+                    <span class="price">Rs 1250</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 108, name: 'Deal 08', price: 1250, qty: 1})">Get Deal</button>
+                </div>
+            </div>
+            
+            <div id="sides" class="tab-content menu-grid">
+                <div class="burger-card side-item show" style="--i: 0;">
+                    <div class="card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/8/83/French_Fries.JPG" alt="Plain Fries"></div>
+                    <h3 class="item-name">Plain Fries</h3>
+                    <p>Classic crispy potato fries.</p>
+                    <span class="price">Rs 150</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 201, name: 'Plain Fries', price: 150, qty: 1})">Add to Order</button>
+                </div>
+                <div class="burger-card side-item show" style="--i: 1;">
+                    <div class="card-img"><img src="https://png.pngtree.com/thumb_back/fh260/background/20250601/pngtree-crispy-masala-fries-tossed-in-indian-spices-image_17357860.jpg" alt="Masala Fries"></div>
+                    <h3 class="item-name">Masala Fries</h3>
+                    <p>Fries tossed in our signature spice mix.</p>
+                    <span class="price">Rs 170</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 202, name: 'Masala Fries', price: 170, qty: 1})">Add to Order</button>
+                </div>
+                <div class="burger-card side-item show" style="--i: 2;">
+                    <div class="card-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsKuNuVsPl_aK3kFWGrzxY5j8MGwapqoRx8Q&s" alt="Mayo Fries"></div>
+                    <h3 class="item-name">Mayo Fries</h3>
+                    <p>Classic crispy fries topped with rich mayo sauce.</p>
+                    <span class="price">Rs 200</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 203, name: 'Mayo Fries', price: 200, qty: 1})">Add to Order</button>
+                </div>
+                <div class="burger-card side-item show" style="--i: 3;">
+                    <div class="card-img"><img src="https://www.keyingredient.com/media/24/01/fac5d3b6d4bb49662bf1e4096327bb12137f.jpg/rh/mexican-style-grilled-vegetable-sandwich.jpg" alt="Mexican Sandwich"></div>
+                    <h3 class="item-name">Mexican Sandwich</h3>
+                    <p>Crushed crispy chicken, fresh tomatoes, crunchy capsicum, cheese, and special sauce in warm pita bread.</p>
+                    <span class="price">Rs 600</span>
+                    <button class="btn-small add-to-cart-btn" onclick="addToCart({menu_item_id: 204, name: 'Mexican Sandwich', price: 600, qty: 1})">Add to Order</button>
+                </div>
+                
+                <div class="burger-card add-on show" style="--i: 4;">
+                    <h3 class="item-name">Add-ons</h3>
+                    <ul class="add-on-list" style="list-style:none; padding:0; text-align:left; color:#ccc;">
+                        <li>Black Olives: <span>Rs 50</span></li>
+                        <li>Jalapeños: <span>Rs 50</span></li>
+                        <li>Cheese Slice: <span>Rs 50</span></li>
+                        <li>Dip Sauce: <span>Rs 50</span></li>
+                    </ul>
+                    <p class="small-text">Enhance any burger or sandwich!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 BurgerKeep. Purely Burgers.</p>
+        </div>
+    </footer>
+
+    <a href="checkout.html" class="floating-cart">
+        🛒 Cart (<span id="cart-count">0</span>)
+    </a>
+
+    <!-- Admin Login Modal -->
+    <div id="login-modal" class="modal-hidden">
+        <div class="modal-content">
+            <span class="close-modal" id="close-admin-modal">&times;</span>
+            <h2>Admin Access</h2>
+            <form id="integratedLoginForm">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="modal-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="modal-password" required>
+                </div>
+                <button type="submit" class="btn" id="modal-login-btn" style="width: 100%; margin-top: 15px;">Login</button>
+                <div id="modal-error-msg" style="color: #ef4444; font-size: 13px; margin-top: 15px; display: none; font-weight: 600; text-align: center;">Invalid credentials.</div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Mobile Navigation Toggle
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const navLinks = document.getElementById('nav-links');
+        
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                if (navLinks.classList.contains('active')) {
+                    mobileToggle.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                } else {
+                    mobileToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            });
+        }
+        
+        // Close nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks.classList.contains('active')) {
+                    navLinks.classList.remove('active');
+                    mobileToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

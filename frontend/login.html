@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | BurgerKeep Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --bg-card: #1e293b;
+            --primary-blue: #3b82f6;
+            --accent-orange: #fb923c;
+            --text-white: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo { font-weight: 800; font-size: 28px; margin-bottom: 10px; letter-spacing: -1px; }
+        .logo span { color: var(--accent-orange); }
+        p { color: var(--text-dim); font-size: 14px; margin-bottom: 30px; }
+
+        .input-group { text-align: left; margin-bottom: 20px; position: relative; }
+        
+        label { display: block; font-size: 12px; font-weight: 600; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; margin-left: 4px; }
+        
+        input {
+            width: 100%;
+            padding: 14px 45px 14px 16px; /* Extra padding for eye icon */
+            background: var(--bg-deep);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+
+        /* Eye Icon Styling */
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 38px;
+            color: var(--text-dim);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .toggle-password:hover { color: var(--primary-blue); }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover { background: #2563eb; transform: translateY(-2px); }
+
+        #error-msg { color: #ef4444; font-size: 13px; margin-top: 15px; display: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="logo">BURGER<span>KEEP</span></div>
+        <p>Kitchen Administration Portal</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="zain, hayan, or subhan" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••" required>
+                <i class="fa-regular fa-eye toggle-password" id="togglePassword"></i>
+            </div>
+
+            <button type="submit" class="btn-login">Authorize Access</button>
+        </form>
+
+        <div id="error-msg">Invalid credentials. Access denied.</div>
+    </div>
+
+    <script>
+        // 1. Toggle Password Visibility
+        const togglePassword = document.querySelector('#togglePassword');
+        const password = document.querySelector('#password');
+
+        togglePassword.addEventListener('click', function (e) {
+            const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+            password.setAttribute('type', type);
+            this.classList.toggle('fa-eye-slash');
+            this.classList.toggle('fa-eye');
+        });
+
+        // 2. Login Logic
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const userInput = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value;
+            const error = document.getElementById('error-msg');
+            const btn = document.querySelector('.btn-login');
+
+            btn.innerText = "Authorizing...";
+
+            try {
+                const res = await fetch("http://127.0.0.1:5000/api/login", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ username: userInput, password: pass })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('adminToken', data.token);
+                    localStorage.setItem('adminUser', data.user);
+                    window.location.href = 'dashboard.html';
+                } else {
+                    throw new Error("Invalid credentials");
+                }
+            } catch (err) {
+                // Show Error
+                error.style.display = 'block';
+                const card = document.querySelector('.login-card');
+                card.style.animation = 'none';
+                setTimeout(() => { card.style.animation = 'shake 0.4s'; }, 10);
+                btn.innerText = "Authorize Access";
+            }
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

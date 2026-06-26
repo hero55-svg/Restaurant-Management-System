@@ -1,0 +1,977 @@
+/* --- CSS VARIABLES & RESET --- */
+:root {
+    --primary: #FFC107;      /* Golden Yellow */
+    --primary-glow: rgba(255, 193, 7, 0.5);
+    --secondary: #7b2cbf;    /* Deep Purple (for the nebula contrast) */
+    --dark: #121212;         /* Deep Black */
+    --card-bg: #1E1E1E;
+    --text: #F5F5F5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark);
+    color: var(--text);
+    overflow-x: hidden; /* Essential for background animations */
+}
+
+/* --- UTILITIES --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* JS Scroll Animation Classes */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- NAVIGATION --- */
+nav {
+    padding: 20px 5%; /* Adjusted for better alignment */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+    /* Glassmorphism for the header */
+    backdrop-filter: blur(5px); 
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--primary);
+    letter-spacing: -1px;
+    text-shadow: 0 0 10px var(--primary-glow); /* Subtle glow */
+}
+
+.nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 600;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* --- HERO SECTION (THE CRAZY PART) --- */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 0 10%;
+    /* Keep the dark bg, but allow elements behind it */
+    background-color: transparent; 
+    perspective: 1000px; /* For 3D effects */
+}
+
+/* The Moving Nebula Orbs (Background) */
+.hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    width: 50vw;
+    height: 50vw;
+    border-radius: 50%;
+    filter: blur(120px); /* Massive blur for nebula look */
+    z-index: -1;
+    opacity: 0.4;
+}
+
+.hero::before {
+    background: var(--secondary);
+    top: -20%;
+    left: -20%;
+    animation: orbit 15s linear infinite;
+}
+
+.hero::after {
+    background: var(--primary);
+    bottom: -20%;
+    right: -20%;
+    animation: orbit 20s linear infinite reverse;
+}
+
+.hero-text {
+    flex: 1;
+    padding-right: 50px;
+    z-index: 2;
+}
+
+/* Hero H1 with Clip Reveal */
+.hero h1 {
+    font-size: 4.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    color: var(--text);
+    
+    /* Reveal Animation */
+    clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0% 100%);
+    opacity: 0;
+    transform: translateY(50px);
+    animation: revealText 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+    animation-delay: 0.2s;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--primary);
+    position: relative;
+    display: inline-block;
+}
+
+/* The Liquid Fill / Typewriter Effect */
+.hero h1 span::before {
+    content: attr(data-text); /* IMPORTANT: See HTML Note below */
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 100%;
+    color: var(--primary);
+    border-right: 4px solid var(--primary);
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typeFill 2s steps(15) forwards, blinkCursor 0.5s infinite;
+    animation-delay: 1.2s;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 40px;
+    max-width: 450px;
+    
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInLeft 1s ease forwards;
+    animation-delay: 1s;
+}
+
+/* --- ATOMIC BUTTON --- */
+.btn {
+    padding: 18px 45px;
+    background-color: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 5px; /* Tech look */
+    position: relative;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+    
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+    animation-delay: 1.5s;
+}
+
+/* Pulse Ring Effect */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--primary);
+    border-radius: 5px;
+    animation: pulseRing 2s infinite;
+    z-index: -1;
+}
+
+.btn:hover {
+    background-color: var(--primary);
+    color: var(--dark);
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: translateY(-5px);
+}
+
+/* --- IMAGE AREA (PORTAL) --- */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Rotating Portal Ring */
+.hero-image::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    animation: spinPortal 12s linear infinite;
+    z-index: -1;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 500px;
+    
+    /* Entrance & Float */
+    opacity: 0;
+    transform: scale(0.8);
+    animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, floatCyber 6s ease-in-out infinite 1s;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+@keyframes orbit {
+    0% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(50px, 40px) scale(1.1); }
+    66% { transform: translate(-30px, 60px) scale(0.9); }
+    100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes revealText {
+    to {
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes typeFill {
+    to { width: 100%; }
+}
+
+@keyframes blinkCursor {
+    50% { border-color: transparent; }
+}
+
+@keyframes slideInLeft {
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes pulseRing {
+    0% { width: 100%; height: 100%; opacity: 1; }
+    100% { width: 140%; height: 150%; opacity: 0; }
+}
+
+@keyframes spinPortal {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes popIn {
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floatCyber {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background-color: rgba(30, 30, 30, 0.95);
+        backdrop-filter: blur(10px);
+        padding-top: 100px;
+        transition: right 0.4s ease;
+        z-index: 999;
+        box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+    }
+    .nav-links.active { right: 0; }
+    .nav-links a { margin: 15px 30px; font-size: 1.2rem; }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding: 120px 20px 60px;
+    }
+    .hero-text { padding-right: 0; margin-bottom: 50px; }
+    .hero h1 { font-size: 3rem; }
+    .hero-image img { max-width: 350px; }
+    .hero-image::before { width: 350px; height: 350px; }
+}
+
+/* --- ABOUT US SECTION (New Modern Styling) --- */
+
+.about {
+    padding: 120px 0;
+    /* Slightly lighter background for contrast against the menu */
+    background-color: var(--card-bg); 
+    border-bottom: 5px solid var(--primary); /* A strong, clean divider line */
+}
+
+.about-content {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+.about-text {
+    flex: 1.2; /* Give the text slightly more space */
+    padding-right: 30px;
+}
+
+.section-title-small {
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.about-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.about-text p strong {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.about-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.about-image img {
+    width: 100%;
+    max-width: 450px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+    /* Add a golden border and a soft shadow for an attractive look */
+    border: 3px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    transition: transform 0.4s ease;
+}
+
+/* Attractive Hover Effect on the Image */
+.about-image img:hover {
+    transform: scale(1.02);
+}
+
+/* Ensure the button matches the existing small button style */
+.about-text .btn-small {
+    margin-top: 20px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+
+/* --- RESPONSIVE ADJUSTMENT for About Section --- */
+@media (max-width: 900px) {
+    .about-content {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+    }
+    .about-text {
+        padding-right: 0;
+    }
+}
+
+
+
+/* --- MENU SECTION --- */
+.menu {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem; /* Slightly larger */
+    margin-bottom: 60px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    
+    /* Entrance Animation */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    /* Enable 3D perspective for child card transitions */
+    perspective: 1000px;
+}
+
+/* Burger Card - The Animated Core */
+.burger-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    
+    /* Preserve 3D context for hover tilt */
+    transform-style: preserve-3d; 
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+
+    /* Staggered Entrance (Requires JS for individual delay, but we'll set base here) */
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+    animation: popInAndUp 0.6s ease forwards;
+    /* Add 'animation-delay: calc(var(--i) * 0.1s);' to the HTML style attribute for staggering */
+}
+
+/* 3D Hover Tilt Effect + Neon Shadow */
+.burger-card:hover {
+    /* Tilt the card slightly on hover */
+    transform: translateY(-15px) rotateX(5deg) rotateY(5deg) scale(1.02);
+    /* Multi-layered shadow for intense glow */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-glow);
+    border-color: var(--primary);
+}
+
+/* Pseudo-element for Card Surface Shine */
+.burger-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.5s;
+}
+
+.burger-card:hover::before {
+    left: 150%; /* Slides the shine across the card */
+}
+
+.card-img {
+    width: 200px;
+    height: 200px;
+    /* Removed solid background, rely on card-bg */
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    /* Image pulse effect */
+    animation: imagePulse 4s infinite ease-in-out alternate;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.burger-card:hover .card-img img {
+    transform: scale(1.1) rotate(2deg); /* Zoom and slight rotate on hover */
+}
+
+.burger-card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+.burger-card:hover h3 {
+    color: var(--primary);
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+.burger-card p {
+    color: #aaa;
+    font-size: 0.95rem; /* Slightly larger text */
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 1.4rem; /* Larger price */
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px var(--primary-glow);
+}
+
+/* Small Button - Neon Pulse */
+.btn-small {
+    padding: 12px 30px; /* Slightly larger padding */
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-small:hover {
+    background: var(--primary);
+    color: var(--dark);
+    box-shadow: 0 0 20px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+/* Button Pulse Ring Effect */
+.btn-small::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+    animation: none; /* Default state */
+    transition: all 0.3s;
+}
+
+.btn-small:hover::before {
+    animation: smallPulse 1.5s infinite;
+}
+
+
+/* --- MENU TAB STRUCTURE STYLING (Enhanced) --- */
+
+.tab-nav {
+    text-align: center;
+    margin-bottom: 50px;
+    border-bottom: 2px solid #333; /* Darker, subtle line */
+}
+
+.tab-button {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.2rem; /* Slightly larger */
+    font-weight: 700;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 0 10px;
+    text-transform: uppercase;
+    position: relative;
+    letter-spacing: 1px;
+}
+
+.tab-button:hover {
+    color: var(--text);
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+.tab-button.active {
+    color: var(--primary);
+    transform: translateY(-2px); /* Subtle lift when active */
+}
+
+/* Creative underline indicator */
+.tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%; /* Start in the middle */
+    transform: translateX(-50%);
+    width: 120%; /* Slightly wider than the text */
+    max-width: 100px;
+    height: 4px; /* Thicker indicator */
+    background: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    border-radius: 2px;
+    transition: width 0.3s ease, transform 0.3s ease; /* Animate the width/position if the text changes */
+}
+
+.tab-content {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.tab-content.active {
+    display: grid;
+    opacity: 1;
+    /* Optional: Small entrance animation when tab content loads */
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+/* 1. Card Staggered Entrance */
+@keyframes popInAndUp {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* 2. Simple Fade In for Tab Content */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 3. Image subtle Pulse/Z-depth animation */
+@keyframes imagePulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 193, 7, 0); }
+    50% { transform: scale(1.01); box-shadow: 0 0 15px rgba(255, 193, 7, 0.3); }
+    100% { transform: scale(1); box-shadow: 0 0 0 rgba(255, 193, 7, 0); }
+}
+
+/* 4. Small Button Pulse Ring */
+@keyframes smallPulse {
+    0% { transform: translate(-50%, -50%) scale(1); opacity: 1; border-color: var(--primary); }
+    100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; border-color: var(--primary); }
+}
+
+.burger-card {
+    /* ... other styles ... */
+    animation-delay: calc(var(--i) * 0.1s); /* This is now functional */
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 50px 0;
+    border-top: 1px solid #333;
+    color: #777;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        height: auto;
+        padding: 100px 0;
+    }
+    .hero-text {
+        padding-right: 0;
+        margin-top: 40px;
+    }
+    .hero h1 { font-size: 3rem; }
+    .nav-links { display: none; }
+}
+/* --- CRAFT YOUR BURGER SECTION --- */
+
+.craft {
+    padding: 100px 0;
+    background-color: var(--dark);
+}
+
+.craft-container {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+    align-items: flex-start;
+}
+
+.builder-options {
+    flex: 2;
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+.summary-area {
+    flex: 1;
+    position: sticky; /* Keeps the summary visible while scrolling options */
+    top: 20px;
+    background-color: var(--card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #333;
+}
+
+.option-group {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #333;
+}
+
+.option-group h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.option-group label {
+    display: block;
+    padding: 10px 0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-radius: 5px;
+    padding-left: 5px;
+    font-size: 1rem;
+}
+
+.option-group label:hover {
+    background-color: rgba(255, 193, 7, 0.05);
+}
+
+.option-group input[type="radio"],
+.option-group input[type="checkbox"] {
+    margin-right: 15px;
+    /* Customizing checkbox/radio for a modern look */
+    accent-color: var(--primary); 
+    transform: scale(1.1);
+}
+
+/* --- VISUALIZATION STYLING --- */
+
+.burger-visualization {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 10px;
+}
+
+#burger-img-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Keep a square container */
+    overflow: hidden;
+}
+
+#base-burger-img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 10px;
+    filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.5));
+    transition: transform 0.3s ease-out; /* Smooth transition for animation */
+}
+
+/* Animation class added by JS on update */
+.animate-scale {
+    transform: scale(1.05);
+}
+
+
+/* --- SUMMARY STYLING --- */
+
+.order-summary h3 {
+    color: var(--text);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 5px;
+}
+
+#ingredient-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 25px;
+}
+
+#ingredient-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #282828;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: #ccc;
+    /* Animation for ingredients fading in */
+    opacity: 0;
+    transform: translateY(-5px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+#ingredient-list li.added {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.total-bar {
+    border-top: 2px solid var(--primary);
+    padding-top: 15px;
+    text-align: center;
+}
+
+.total-bar h4 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+#total-price {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+/* --- RESPONSIVE ADJUSTMENT --- */
+@media (max-width: 900px) {
+    .craft-container {
+        flex-direction: column;
+        gap: 30px;
+    }
+    .summary-area {
+        position: relative; /* Disable sticky on small screens */
+        top: 0;
+        order: -1; /* Move visualization above options on mobile */
+    }
+}
+.checkout-link {
+    /* Button appearance */
+    background-color: #ff5722; /* A vibrant color */
+    color: white !important; /* Text color */
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none; /* Remove underline */
+    font-weight: 600;
+    transition: background-color 0.3s; /* Smooth hover effect */
+    white-space: nowrap; /* Keeps the text and emoji on one line */
+}
+
+.checkout-link:hover {
+    background-color: #e64a19; 
+}
+
+/* --- FLOATING CART --- */
+.floating-cart {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: var(--dark);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 10px 20px rgba(255, 193, 7, 0.4);
+    z-index: 1000;
+    transition: all 0.3s;
+    animation: floatCart 3s ease-in-out infinite;
+}
+
+.floating-cart:hover {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.6);
+}
+
+@keyframes floatCart {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* --- ADMIN MODAL STYLING --- */
+.modal-hidden {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: var(--card-bg);
+    border: 1px solid var(--primary);
+    border-radius: 15px;
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 193, 7, 0.2);
+    animation: popIn 0.3s ease-out forwards;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.close-modal:hover { color: var(--primary); }
+
+.modal-content h2 { color: var(--primary); margin-bottom: 25px; text-align: center; }
+
+.modal-content .input-group { margin-bottom: 20px; }
+.modal-content label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: #ccc; }
+.modal-content input {
+    width: 100%;
+    padding: 12px;
+    background: var(--dark);
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+}
+.modal-content input:focus { outline: none; border-color: var(--primary); }
+
+#open-admin-modal:hover { color: var(--primary) !important; text-shadow: 0 0 5px var(--primary-glow); }

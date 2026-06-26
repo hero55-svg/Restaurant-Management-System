@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed</title>
+    <style>
+        /* --- THEME COLORS (Matching Checkout) --- */
+        :root {
+            --bg-color: #212121;
+            --card-color: #333333;
+            --text-color: #e0e0e0;
+            --accent-green: #4CAF50;
+            --accent-hover: #45a049;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .container {
+            background-color: var(--card-color);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* --- SUCCESS ANIMATION --- */
+        .checkmark-circle {
+            width: 80px;
+            height: 80px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 20px rgba(76, 175, 80, 0.4);
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .checkmark {
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            color: var(--accent-green);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .order-id {
+            background-color: #444;
+            padding: 10px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 25px;
+            display: inline-block;
+            border: 1px dashed #666;
+        }
+
+        /* --- BUTTON --- */
+        .btn-home {
+            background-color: var(--accent-green);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.2s, background-color 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        .btn-home:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="checkmark-circle">
+            <span class="checkmark">✓</span>
+        </div>
+
+        <h1>Order Placed!</h1>
+        
+        <p>Thank you for ordering. Your food is being prepared and will be delivered to your doorstep shortly.</p>
+
+        <div class="order-id">
+            Order ID: <span id="displayOrderId">#...</span>
+        </div>
+
+        <p style="font-size: 14px; color: #888;">
+            Estimated Delivery: 30-45 mins<br>
+            Payment Method: Cash on Delivery
+        </p>
+
+        <button class="btn-home" onclick="window.location.href='index.html'">Return to Menu</button>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // 1. Get URL parameters
+            const params = new URLSearchParams(window.location.search);
+            const serverOrderId = params.get('order_id');
+
+            // 2. Debugging log (Check Console F12 if issues persist)
+            console.log("Found Order ID in URL:", serverOrderId);
+
+            // 3. Display ID or Error
+            const displayElement = document.getElementById("displayOrderId");
+
+            if (serverOrderId && serverOrderId !== "undefined" && serverOrderId !== "null") {
+                displayElement.innerText = "#" + serverOrderId;
+                displayElement.style.color = "#4CAF50"; // Green
+            } else {
+                displayElement.innerText = "#ID_MISSING"; // Debug text
+                displayElement.style.color = "red";
+            }
+        });
+    </script>
+
+</body>
+</html>
