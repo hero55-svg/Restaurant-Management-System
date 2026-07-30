@@ -1,7 +1,10 @@
 /* =========================================
    CONFIGURATION
    ========================================= */
-const API_BASE = "http://127.0.0.1:5000";
+// API_BASE auto-detects environment: local dev vs production on Netlify
+const API_BASE = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+    ? 'http://127.0.0.1:5000'
+    : window.BACKEND_URL || 'https://your-app.onrender.com'; // <-- Update after Render deployment
 
 /* =========================================
    1. VISUALS & ANIMATIONS

@@ -9,8 +9,13 @@ import jwt
 from functools import wraps
 
 app = Flask(__name__)
-# Enable CORS so frontend (port 8000) can talk to backend (port 5000)
-CORS(app) 
+
+# CORS: Allow requests from local dev and the live Netlify frontend.
+# When deployed, set the FRONTEND_URL environment variable in Render's dashboard
+# to your Netlify URL (e.g., https://burgerkeep.netlify.app)
+FRONTEND_URL = os.getenv("FRONTEND_URL", "http://127.0.0.1:8001")
+CORS(app, origins=[FRONTEND_URL, "http://127.0.0.1:8000", "http://127.0.0.1:8001", "http://localhost:8001"])
+
 
 # --- HELPERS ---
 def dec_to_str(v):
