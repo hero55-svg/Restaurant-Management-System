@@ -1,10 +1,10 @@
 /* =========================================
    CONFIGURATION
    ========================================= */
-// API_BASE auto-detects environment: local dev vs production on Netlify
+// API_BASE auto-detects environment: local dev vs production
 const API_BASE = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
     ? 'http://127.0.0.1:5000'
-    : window.BACKEND_URL || 'https://your-app.onrender.com'; // <-- Update after Render deployment
+    : 'https://burgisto-uoch5wfy.b4a.run';
 
 /* =========================================
    1. VISUALS & ANIMATIONS

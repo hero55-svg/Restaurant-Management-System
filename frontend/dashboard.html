@@ -409,7 +409,7 @@
         // API_BASE auto-detects environment: uses live Render URL in production, local URL in development
         const API_BASE = (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
             ? 'http://127.0.0.1:5000'
-            : window.BACKEND_URL || 'https://your-app.onrender.com'; // <-- Update after Render deployment
+            : 'https://burgisto-uoch5wfy.b4a.run';
         const token = localStorage.getItem('adminToken');
 
         if(!token) { window.location.href = 'index.html'; }
