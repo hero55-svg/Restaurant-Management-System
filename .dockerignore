@@ -1,0 +1,26 @@
+# Exclude frontend — Back4app only needs the Python backend
+frontend/
+myenv/
+.venv/
+
+# Exclude local config files — env vars are set in Back4app dashboard
+.env
+*.env
+
+# Exclude Git and editor files
+.git/
+.gitignore
+*.md
+
+# Exclude scripts we don't need in the container
+deploy_db.py
+alter_db.py
+
+# Exclude Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Exclude Windows files
+Thumbs.db
