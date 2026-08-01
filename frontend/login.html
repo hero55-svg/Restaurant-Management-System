@@ -153,16 +153,20 @@
                     body: JSON.stringify({ username: userInput, password: pass })
                 });
 
-                if (res.ok) {
-                    const data = await res.json();
-                    localStorage.setItem('adminToken', data.token);
-                    localStorage.setItem('adminUser', data.user);
-                    window.location.href = 'dashboard.html';
-                } else {
-                    throw new Error("Invalid credentials");
+                if (!res.ok) {
+                    if (res.status === 404) {
+                        throw new Error("Backend server is offline or URL is wrong (404). Check Back4app!");
+                    }
+                    const errorData = await res.json().catch(() => ({}));
+                    throw new Error(errorData.error || "Invalid credentials");
                 }
+                const data = await res.json();
+                localStorage.setItem('adminToken', data.token);
+                localStorage.setItem('adminUser', data.user);
+                window.location.href = 'dashboard.html';
             } catch (err) {
                 // Show Error
+                error.textContent = err.message;
                 error.style.display = 'block';
                 const card = document.querySelector('.login-card');
                 card.style.animation = 'none';
